@@ -27,36 +27,71 @@ body {
   overflow: hidden;
   pointer-events: none;
   z-index: 0;
-  background: linear-gradient(180deg,#171d26,#111419 75%);
+  background: linear-gradient(180deg, #1b2532, #111419 85%);
 }
 
 .cloud {
   position: absolute;
-  width: 260px;
-  height: 75px;
+  width: 250px;
+  height: 65px;
   border-radius: 100px;
-  background: #343e4a;
-  filter: blur(25px);
-  opacity: .48;
-  animation: drift 35s linear infinite;
+  background: #465362;
+  opacity: .3;
+  animation: drift 65s linear infinite;
 }
 
-.cloud:nth-child(1) { top: 12%; left: -280px; }
-.cloud:nth-child(2) { top: 38%; left: -300px; animation-delay: -12s; opacity: .3; }
-.cloud:nth-child(3) { top: 65%; left: -300px; animation-delay: -23s; }
+.cloud:nth-child(1) { top: 15%; left: -280px; }
+.cloud:nth-child(2) { top: 42%; left: -280px; animation-delay: -22s; opacity: .2; }
+.cloud:nth-child(3) { top: 70%; left: -280px; animation-delay: -44s; opacity: .25; }
 
 @keyframes drift {
   from { transform: translateX(0); }
   to { transform: translateX(calc(100vw + 600px)); }
 }
 
+/* ДОЖДЬ */
+.rain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  overflow: hidden;
+  transition: opacity 1s;
+}
+
+.rain::before {
+  content: "";
+  position: absolute;
+  inset: -48px 0 0;
+  background-image: repeating-linear-gradient(
+    105deg,
+    transparent 0 22px,
+    #a9c1da66 23px 24px,
+    transparent 25px 48px
+  );
+  background-size: 48px 48px;
+  background-repeat: repeat;
+  animation: rain-scroll .5s linear infinite;
+}
+
+.rainy .rain {
+  opacity: .55;
+}
+
+@keyframes rain-scroll {
+  from { background-position: 0 0; }
+  to { background-position: 0 48px; }
+}
+
+/* МОЛНИИ */
 .lightning {
   position: fixed;
   inset: 0;
   background: #dce8ff;
   opacity: 0;
   pointer-events: none;
-  z-index: 1;
+  z-index: 2;
 }
 
 .storm .lightning {
@@ -64,44 +99,20 @@ body {
 }
 
 @keyframes flash {
-  0%, 96%, 100% { opacity: 0; }
-  97% { opacity: .13; }
-  98% { opacity: 0; }
-  99% { opacity: .08; }
-}
-
-.rain {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0;
-  background-image: repeating-linear-gradient(
-    105deg,
-    transparent 0 25px,
-    #91a6bd33 26px 27px,
-    transparent 28px 48px
-  );
-  background-size: 100% 100%;
-}
-
-.rainy .rain {
-  opacity: .45;
-  animation: rainfall .45s linear infinite;
-}
-
-@keyframes rainfall {
-  from { background-position: 0 0; }
-  to { background-position: -20px 100px; }
+  0%, 95%, 100% { opacity: 0; }
+  96% { opacity: .14; }
+  97% { opacity: 0; }
+  98% { opacity: .07; }
+  99% { opacity: 0; }
 }
 
 .app {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   max-width: 500px;
   min-height: 100vh;
   margin: auto;
-  padding: 25px 20px 100px;
+  padding: 25px 20px 110px;
 }
 
 header {
@@ -118,7 +129,7 @@ header {
 }
 
 .status {
-  color: #8998a9;
+  color: #a0afc0;
   font-size: 11px;
   letter-spacing: 2px;
 }
@@ -140,28 +151,27 @@ header {
 }
 
 .hero p {
-  color: #8c99a9;
+  color: #a0adbc;
   font-size: 13px;
 }
 
 .card {
-  background: #202630bb;
+  background: #202630ed;
   border: 1px solid #ffffff12;
   border-radius: 19px;
   padding: 22px;
   margin-bottom: 15px;
-  backdrop-filter: blur(12px);
 }
 
 .card-title {
-  color: #8e9cad;
+  color: #a0adbc;
   font-size: 11px;
   letter-spacing: 2px;
   margin-bottom: 13px;
 }
 
 .tag {
-  color: #a8c0da;
+  color: #b7cce3;
   font-size: 14px;
 }
 
@@ -184,8 +194,15 @@ header {
 }
 
 .stat span {
-  color: #8795a6;
+  color: #a0adbc;
   font-size: 11px;
+}
+
+#notice, #description {
+  color: #a0adbc;
+  font-size: 13px;
+  margin-top: 15px;
+  line-height: 1.6;
 }
 
 .menu {
@@ -198,21 +215,20 @@ header {
   display: flex;
   justify-content: space-around;
   padding: 17px 5px calc(17px + env(safe-area-inset-bottom));
-  background: #171d25ee;
+  background: #171d25;
   border-top: 1px solid #ffffff12;
-  backdrop-filter: blur(15px);
 }
 
 .menu button {
   background: none;
   border: none;
-  color: #7e8b9b;
+  color: #8795a6;
   font-size: 11px;
   cursor: pointer;
 }
 
 .menu button.active {
-  color: #dce8f5;
+  color: #e5edf7;
 }
 
 .menu button span {
@@ -221,13 +237,11 @@ header {
   margin-bottom: 5px;
 }
 
-#notice {
-  color: #9cabbc;
-  font-size: 13px;
-  margin-top: 15px;
-  line-height: 1.6;
+@media (prefers-reduced-motion: reduce) {
+  .cloud, .rain::before, .lightning {
+    animation: none !important;
+  }
 }
-
 </style>
 </head>
 
@@ -238,8 +252,8 @@ header {
   <div class="cloud"></div>
 </div>
 
-<div class="lightning"></div>
 <div class="rain"></div>
+<div class="lightning"></div>
 
 <main class="app">
   <header>
