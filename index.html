@@ -351,7 +351,9 @@ function showPage(name, button) {
 
       const members = club.members || [];
 
-      notice.innerHTML = '<h2>Участники OVERCAST</h2>';
+     notice.innerHTML =
+  '<h2>Участники OVERCAST</h2><p>Получено участников: ' +
+  members.length + '</p>';
 
       members.forEach(player => {
         const item = document.createElement('p');
