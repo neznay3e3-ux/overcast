@@ -335,9 +335,38 @@ function showPage(name, button) {
   document.querySelectorAll('.menu button').forEach(item => {
     item.classList.remove('active');
   });
+
   button.classList.add('active');
 
-  document.getElementById('notice').textContent =
+  const notice = document.getElementById('notice');
+
+  if (name === 'Игроки') {
+    notice.textContent = 'Загрузка участников...';
+
+    loadClubStats().then(club => {
+      if (!club) {
+        notice.textContent = 'Не удалось загрузить участников.';
+        return;
+      }
+
+      const members = club.members || [];
+
+      notice.innerHTML = '<h2>Участники OVERCAST</h2>';
+
+      members.forEach(player => {
+        const item = document.createElement('p');
+        item.textContent =
+          (player.name || player.tag || 'Игрок') +
+          ' — ' + (player.trophies ?? '—') + ' трофеев';
+
+        notice.appendChild(item);
+      });
+    });
+
+    return;
+  }
+
+  notice.textContent =
     'Раздел «' + name + '» готовится к подключению.';
 }
 
@@ -353,11 +382,11 @@ async function loadClubStats() {
       throw new Error("Ошибка загрузки клуба");
     }
 
-    const club = await response.json();
+    return await response.json();
 
-    console.log("OVERCAST CLUB:", club);
   } catch (error) {
     console.error("Ошибка:", error);
+    return null;
   }
 }
 
