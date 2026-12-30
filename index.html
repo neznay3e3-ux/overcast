@@ -3,398 +3,1028 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#111419">
-<title>OVERCAST</title>
+<meta name="theme-color" content="#050914">
+<title>OVERCAST — Club</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:#050914;
+  --panel:rgba(10,20,39,.88);
+  --blue:#168cff;
+  --cyan:#62d8ff;
+  --text:#eef7ff;
+  --muted:#8296b4;
+  --line:rgba(74,160,255,.2);
 }
+
+* { box-sizing:border-box; }
 
 body {
-  min-height: 100vh;
-  background: #111419;
-  color: #e5e9ef;
-  font-family: Arial, sans-serif;
-  overflow-x: hidden;
+  margin:0;
+  min-height:100vh;
+  color:var(--text);
+  background:
+    radial-gradient(ellipse at 50% -15%,rgba(0,115,255,.25),transparent 55%),
+    linear-gradient(160deg,#080f20,#03060d 75%);
+  font-family:Inter,Arial,sans-serif;
+  overflow-x:hidden;
 }
 
-.sky {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
-  background: linear-gradient(180deg, #1b2532, #111419 85%);
+#weather {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:1;
+  opacity:.75;
 }
 
-.cloud {
-  position: absolute;
-  width: 250px;
-  height: 65px;
-  border-radius: 100px;
-  background: #465362;
-  opacity: .3;
-  animation: drift 65s linear infinite;
-}
-
-.cloud:nth-child(1) { top: 15%; left: -280px; }
-.cloud:nth-child(2) { top: 42%; left: -280px; animation-delay: -22s; opacity: .2; }
-.cloud:nth-child(3) { top: 70%; left: -280px; animation-delay: -44s; opacity: .25; }
-
-@keyframes drift {
-  from { transform: translateX(0); }
-  to { transform: translateX(calc(100vw + 600px)); }
-}
-
-/* ДОЖДЬ */
-.rain {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0;
-  overflow: hidden;
-  transition: opacity 1s;
-}
-
-.rain::before {
-  content: "";
-  position: absolute;
-  inset: -48px 0 0;
-  background-image: repeating-linear-gradient(
-    105deg,
-    transparent 0 22px,
-    #a9c1da66 23px 24px,
-    transparent 25px 48px
-  );
-  background-size: 48px 48px;
-  background-repeat: repeat;
-  animation: rain-scroll .5s linear infinite;
-}
-
-.rainy .rain {
-  opacity: .55;
-}
-
-@keyframes rain-scroll {
-  from { background-position: 0 0; }
-  to { background-position: 0 48px; }
-}
-
-/* МОЛНИИ */
 .lightning {
-  position: fixed;
-  inset: 0;
-  background: #dce8ff;
-  opacity: 0;
-  pointer-events: none;
-  z-index: 2;
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:white;
+  opacity:0;
 }
 
-.storm .lightning {
-  animation: flash 9s infinite;
-}
+.lightning.flash { animation:flash .45s ease-out; }
 
 @keyframes flash {
-  0%, 95%, 100% { opacity: 0; }
-  96% { opacity: .14; }
-  97% { opacity: 0; }
-  98% { opacity: .07; }
-  99% { opacity: 0; }
+  0% { opacity:0; }
+  12% { opacity:.18; }
+  22% { opacity:.02; }
+  35% { opacity:.12; }
+  100% { opacity:0; }
 }
 
 .app {
-  position: relative;
-  z-index: 3;
-  max-width: 500px;
-  min-height: 100vh;
-  margin: auto;
-  padding: 25px 20px 110px;
+  position:relative;
+  z-index:2;
+  width:min(100% - 28px,760px);
+  margin:0 auto;
+  padding:28px 0 110px;
 }
 
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 65px;
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:30px;
 }
 
 .logo {
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: 5px;
+  font-family:Orbitron,sans-serif;
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:3px;
+  text-shadow:0 0 22px rgba(22,140,255,.7);
 }
 
+.logo span { color:var(--blue); }
+
 .status {
-  color: #a0afc0;
-  font-size: 11px;
-  letter-spacing: 2px;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  color:#8eb6da;
+  font-size:10px;
+  letter-spacing:1.5px;
+  font-weight:800;
+}
+
+.status i {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#35e7a1;
+  box-shadow:0 0 12px #35e7a1;
 }
 
 .hero {
-  margin-bottom: 35px;
+  position:relative;
+  overflow:hidden;
+  padding:27px 23px;
+  border:1px solid rgba(47,145,255,.4);
+  border-radius:19px;
+  background:linear-gradient(115deg,rgba(13,40,77,.96),rgba(5,12,26,.94) 70%);
+  box-shadow:0 15px 55px rgba(0,75,180,.17),inset 0 0 35px rgba(0,105,255,.08);
 }
 
-.hero small {
-  color: #8190a3;
-  letter-spacing: 3px;
-  font-size: 11px;
+.hero:after {
+  content:"☁";
+  position:absolute;
+  right:-9px;
+  top:-38px;
+  font-size:180px;
+  color:rgba(58,151,255,.07);
+  transform:rotate(-15deg);
+}
+
+.eyebrow {
+  color:var(--cyan);
+  font-size:10px;
+  letter-spacing:3px;
+  font-weight:900;
 }
 
 .hero h1 {
-  font-size: 46px;
-  letter-spacing: 7px;
-  margin: 13px 0;
+  position:relative;
+  z-index:1;
+  margin:13px 0 8px;
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(32px,8vw,53px);
+  line-height:1.1;
+  letter-spacing:2px;
+  text-shadow:0 0 25px rgba(22,140,255,.55);
 }
 
-.hero p {
-  color: #a0adbc;
-  font-size: 13px;
-}
-
-.card {
-  background: #202630ed;
-  border: 1px solid #ffffff12;
-  border-radius: 19px;
-  padding: 22px;
-  margin-bottom: 15px;
-}
-
-.card-title {
-  color: #a0adbc;
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin-bottom: 13px;
-}
+.hero h1 span { color:var(--blue); }
 
 .tag {
-  color: #b7cce3;
-  font-size: 14px;
+  color:#a7bbd5;
+  font-size:13px;
+  letter-spacing:1px;
 }
 
-.stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+.hero-bottom {
+  position:relative;
+  z-index:1;
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-top:25px;
 }
 
-.stat {
-  background: #252e39;
-  padding: 18px;
-  border-radius: 14px;
+.club-type {
+  color:#6f91b8;
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:800;
 }
 
-.stat strong {
-  display: block;
-  font-size: 24px;
-  margin-bottom: 6px;
+.weather-label {
+  color:#9dcfff;
+  font-size:11px;
+  text-align:right;
 }
 
-.stat span {
-  color: #a0adbc;
-  font-size: 11px;
+.section-title {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:30px 0 14px;
 }
 
-#notice, #description {
-  color: #a0adbc;
-  font-size: 13px;
-  margin-top: 15px;
-  line-height: 1.6;
+.section-title h2 {
+  margin:0;
+  font-family:Orbitron,sans-serif;
+  font-size:15px;
+  letter-spacing:1.5px;
 }
 
-.menu {
-  position: fixed;
-  z-index: 5;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(500px, 100%);
-  display: flex;
-  justify-content: space-around;
-  padding: 17px 5px calc(17px + env(safe-area-inset-bottom));
-  background: #171d25;
-  border-top: 1px solid #ffffff12;
+.section-title span {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1px;
 }
 
-.menu button {
-  background: none;
-  border: none;
-  color: #8795a6;
-  font-size: 11px;
-  cursor: pointer;
+.stats-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:11px;
 }
 
-.menu button.active {
-  color: #e5edf7;
+.stat-card {
+  min-height:112px;
+  padding:17px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:linear-gradient(145deg,rgba(14,31,57,.92),rgba(6,13,26,.92));
+  box-shadow:inset 0 0 20px rgba(20,115,255,.035);
 }
 
-.menu button span {
-  display: block;
-  font-size: 19px;
-  margin-bottom: 5px;
+.stat-icon { color:var(--cyan);font-size:17px; }
+
+.stat-number {
+  margin-top:10px;
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(22px,6vw,29px);
+  font-weight:800;
+  letter-spacing:-1px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .cloud, .rain::before, .lightning {
-    animation: none !important;
-  }
+.stat-label {
+  margin-top:5px;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1.3px;
+  text-transform:uppercase;
+}
+
+.panel {
+  padding:17px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:var(--panel);
+}
+
+.progress-head {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:12px;
+}
+
+.progress-head strong { color:var(--cyan); }
+
+.progress-track {
+  height:7px;
+  margin-top:13px;
+  overflow:hidden;
+  border-radius:20px;
+  background:#17243a;
+}
+
+.progress-fill {
+  width:0%;
+  height:100%;
+  border-radius:inherit;
+  background:linear-gradient(90deg,#0875ff,#63dcff);
+  box-shadow:0 0 15px #168cff;
+  transition:width .6s ease;
+}
+
+.tabs {
+  position:fixed;
+  z-index:5;
+  bottom:14px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  width:min(100% - 28px,480px);
+  padding:7px;
+  border:1px solid rgba(54,143,255,.35);
+  border-radius:16px;
+  background:rgba(4,10,22,.94);
+  backdrop-filter:blur(18px);
+  box-shadow:0 8px 35px rgba(0,0,0,.5);
+}
+
+.tab {
+  flex:1;
+  border:0;
+  border-radius:11px;
+  padding:12px 5px;
+  color:#7186a4;
+  background:transparent;
+  font:700 10px Inter,sans-serif;
+  letter-spacing:.5px;
+  cursor:pointer;
+}
+
+.tab.active {
+  color:white;
+  background:linear-gradient(135deg,#0868d9,#123b77);
+  box-shadow:0 0 18px rgba(22,140,255,.3);
+}
+
+.page { display:none; }
+.page.active { display:block; }
+
+.search {
+  width:100%;
+  margin-bottom:12px;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  outline:none;
+  color:white;
+  background:rgba(8,19,37,.9);
+  font:13px Inter,sans-serif;
+}
+
+.search:focus { border-color:var(--blue); }
+
+.member {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px 11px;
+  border-bottom:1px solid rgba(91,145,207,.12);
+  border-radius:10px;
+  cursor:pointer;
+  transition:background .2s;
+}
+
+.member:hover { background:rgba(22,140,255,.09); }
+.member:last-child { border-bottom:0; }
+
+.member-rank {
+  width:25px;
+  flex-shrink:0;
+  color:#5b9fe9;
+  font-family:Orbitron,sans-serif;
+  font-size:11px;
+}
+
+.member-avatar {
+  width:44px;
+  height:44px;
+  flex-shrink:0;
+  object-fit:cover;
+  border:1px solid rgba(75,170,255,.55);
+  border-radius:12px;
+  background:#102644;
+  box-shadow:0 0 14px rgba(22,140,255,.18);
+}
+
+.member-info { flex:1;min-width:0; }
+
+.member-name {
+  overflow:hidden;
+  color:#e8f4ff;
+  font-size:13px;
+  font-weight:800;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.member-role {
+  margin-top:4px;
+  color:#7189a8;
+  font-size:10px;
+}
+
+.member-trophies {
+  color:#b7d9ff;
+  font-family:Orbitron,sans-serif;
+  font-size:12px;
+  white-space:nowrap;
+}
+
+.notice {
+  padding:17px;
+  color:#8da7c5;
+  text-align:center;
+  font-size:12px;
+  line-height:1.6;
+}
+
+.error { color:#ff8291; }
+
+.refresh {
+  border:1px solid rgba(57,151,255,.35);
+  border-radius:9px;
+  padding:9px 13px;
+  color:#a9d8ff;
+  background:rgba(15,54,99,.5);
+  font:700 10px Inter,sans-serif;
+  cursor:pointer;
+}
+
+.footer {
+  margin-top:28px;
+  color:#536984;
+  text-align:center;
+  font-size:9px;
+  letter-spacing:2px;
+}
+
+/* PLAYER PROFILE */
+
+.profile-overlay {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:20;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:rgba(0,4,12,.88);
+  backdrop-filter:blur(12px);
+}
+
+.profile-overlay.open { display:flex; }
+
+.profile-card {
+  width:min(100%,390px);
+  max-height:90vh;
+  overflow-y:auto;
+  padding:24px;
+  border:1px solid rgba(50,150,255,.5);
+  border-radius:20px;
+  background:linear-gradient(145deg,#102747,#050b18 75%);
+  box-shadow:0 0 45px rgba(0,100,255,.22);
+  text-align:center;
+  animation:profileIn .25s ease;
+}
+
+@keyframes profileIn {
+  from { opacity:0;transform:translateY(15px) scale(.97); }
+  to { opacity:1;transform:translateY(0) scale(1); }
+}
+
+.profile-avatar {
+  width:112px;
+  height:112px;
+  object-fit:cover;
+  border:2px solid #269cff;
+  border-radius:25px;
+  background:#102644;
+  box-shadow:0 0 25px rgba(22,140,255,.4);
+}
+
+.profile-name {
+  margin:17px 0 7px;
+  font-family:Orbitron,sans-serif;
+  font-size:19px;
+  overflow-wrap:anywhere;
+}
+
+.profile-tag {
+  color:#8db9e6;
+  font-size:12px;
+}
+
+.profile-details {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:22px;
+}
+
+.profile-stat {
+  padding:13px 8px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:rgba(5,15,30,.7);
+}
+
+.profile-stat strong {
+  display:block;
+  color:#72caff;
+  font-family:Orbitron,sans-serif;
+  font-size:17px;
+}
+
+.profile-stat span {
+  display:block;
+  margin-top:6px;
+  color:var(--muted);
+  font-size:10px;
+}
+
+.profile-close {
+  width:100%;
+  margin-top:20px;
+  padding:13px;
+  border:1px solid rgba(57,151,255,.4);
+  border-radius:11px;
+  color:white;
+  background:#104c91;
+  font-weight:800;
+  cursor:pointer;
+}
+
+@media(max-width:380px) {
+  .member { gap:8px; }
+  .member-avatar { width:38px;height:38px; }
+  .member-trophies { font-size:10px; }
 }
 </style>
 </head>
 
 <body>
-<div class="sky">
-  <div class="cloud"></div>
-  <div class="cloud"></div>
-  <div class="cloud"></div>
-</div>
+<canvas id="weather"></canvas>
+<div class="lightning" id="lightning"></div>
 
-<div class="rain"></div>
-<div class="lightning"></div>
-
-<main class="app">
-  <header>
-    <div class="logo">OVERCAST</div>
-    <div class="status" id="weather">CLOUDY</div>
+<div class="app">
+  <header class="topbar">
+    <div class="logo">OVER<span>CAST</span></div>
+    <div class="status"><i></i> CLUB ONLINE</div>
   </header>
 
-  <section class="hero">
-    <small>BRAWL STARS CLUB</small>
-    <h1>OVERCAST</h1>
-    <p>Under the same sky.</p>
-  </section>
-
-  <section class="card">
-    <div class="card-title">CLUB IDENTIFICATION</div>
-    <div class="tag">#UYVYURCV</div>
-  </section>
-
-  <section class="card">
-    <div class="card-title">CLUB OVERVIEW</div>
-    <div class="stats">
-      <div class="stat">
-        <strong id="members">--</strong>
-        <span>Участников</span>
+  <main>
+    <!-- HOME -->
+    <section class="page active" id="home">
+      <div class="hero">
+        <div class="eyebrow">BRAWL STARS • OFFICIAL CLUB</div>
+        <h1>OVER<span>CAST</span></h1>
+        <div class="tag">#UYVYURCV</div>
+        <div class="hero-bottom">
+          <div class="club-type">UNITED BY THE STORM</div>
+          <div class="weather-label">⚡ STORM MODE<br>ACTIVE</div>
+        </div>
       </div>
-      <div class="stat">
-        <strong id="trophies">--</strong>
-        <span>Трофеев</span>
+
+      <div class="section-title">
+        <h2>CLUB STATISTICS</h2>
+        <span>LIVE DATA</span>
       </div>
-    </div>
-    <p id="notice">Ожидание подключения игровой статистики...</p>
-  </section>
 
-  <section class="card">
-    <div class="card-title">ATMOSPHERE</div>
-    <p id="description">Облака медленно движутся над клубом.</p>
-  </section>
-</main>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">♟</div>
+          <div class="stat-number" id="memberCount">—</div>
+          <div class="stat-label">Участники</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-number" id="totalTrophies">—</div>
+          <div class="stat-label">Всего трофеев</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⚔</div>
+          <div class="stat-number" id="totalWins">—</div>
+          <div class="stat-label">Победы</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🐷</div>
+          <div class="stat-number" id="megaPig">—</div>
+          <div class="stat-label">Победы в Мегасвинке</div>
+        </div>
+      </div>
 
-<nav class="menu">
-  <button class="active" onclick="showPage('Главная',this)">
-    <span>⌂</span>Главная
-  </button>
-  <button onclick="showPage('Игроки',this)">
-    <span>♙</span>Игроки
-  </button>
-  <button onclick="showPage('Статистика',this)">
-    <span>▥</span>Статистика
-  </button>
-  <button onclick="showPage('Профиль',this)">
-    <span>◉</span>Профиль
-  </button>
+      <div class="section-title">
+        <h2>CLUB CAPACITY</h2>
+        <span id="capacityText">— / 30</span>
+      </div>
+      <div class="panel">
+        <div class="progress-head">
+          <span>Заполненность клуба</span>
+          <strong id="capacityPercent">—</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="capacityBar"></div>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <h2>TOP PLAYERS</h2>
+        <span>ПО ТРОФЕЯМ</span>
+      </div>
+      <div class="panel" id="topPlayers">
+        <div class="notice">Загрузка игроков...</div>
+      </div>
+
+      <div class="footer">OVERCAST • RISE ABOVE THE STORM</div>
+    </section>
+
+    <!-- PLAYERS -->
+    <section class="page" id="players">
+      <div class="section-title">
+        <h2>CLUB PLAYERS</h2>
+        <button class="refresh" onclick="loadClub()">↻ ОБНОВИТЬ</button>
+      </div>
+      <input class="search" id="search"
+        placeholder="Поиск игрока..."
+        oninput="renderMembers()">
+      <div class="panel" id="memberList">
+        <div class="notice">Загрузка участников...</div>
+      </div>
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="page" id="stats">
+      <div class="section-title">
+        <h2>CLUB OVERVIEW</h2>
+        <span>СТАТИСТИКА</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">👑</div>
+          <div class="stat-number" id="presidents">—</div>
+          <div class="stat-label">Президенты</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🛡</div>
+          <div class="stat-number" id="seniors">—</div>
+          <div class="stat-label">Ветераны</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⚡</div>
+          <div class="stat-number" id="online">—</div>
+          <div class="stat-label">Онлайн</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🎟</div>
+          <div class="stat-number" id="pigTickets">—</div>
+          <div class="stat-label">Билеты Мегасвинки</div>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <h2>CLUB DESCRIPTION</h2>
+      </div>
+      <div class="panel">
+        <div id="clubDescription" class="notice">
+          Загрузка описания клуба...
+        </div>
+      </div>
+
+      <div class="footer">DATA PROVIDED BY BRAWLTOOLS</div>
+    </section>
+  </main>
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="tabs">
+  <button class="tab active" onclick="showPage('home',this)">⌂ ГЛАВНАЯ</button>
+  <button class="tab" onclick="showPage('players',this)">♟ ИГРОКИ</button>
+  <button class="tab" onclick="showPage('stats',this)">▤ СТАТИСТИКА</button>
 </nav>
 
+<!-- PLAYER PROFILE WINDOW -->
+<div class="profile-overlay" id="profileOverlay"
+  onclick="if(event.target===this) closePlayerProfile()">
+  <div class="profile-card">
+    <img class="profile-avatar" id="profileAvatar" src="" alt="Аватар игрока">
+    <div class="profile-name" id="profileName">Игрок</div>
+    <div class="profile-tag" id="profileTag"></div>
+
+    <div class="profile-details">
+      <div class="profile-stat">
+        <strong id="profileTrophies">—</strong>
+        <span>ТРОФЕИ</span>
+      </div>
+      <div class="profile-stat">
+        <strong id="profileRole">—</strong>
+        <span>РОЛЬ В КЛУБЕ</span>
+      </div>
+      <div class="profile-stat">
+        <strong id="profilePigWins">—</strong>
+        <span>ПОБЕДЫ МЕГАСВИНКИ</span>
+      </div>
+      <div class="profile-stat">
+        <strong id="profilePigTickets">—</strong>
+        <span>БИЛЕТЫ МЕГАСВИНКИ</span>
+      </div>
+    </div>
+
+    <button class="profile-close" onclick="closePlayerProfile()">
+      ЗАКРЫТЬ ПРОФИЛЬ
+    </button>
+  </div>
+</div>
+
 <script>
-function updateWeather() {
-  const hour = new Date().getHours();
-  const body = document.body;
-  const weather = document.getElementById('weather');
-  const description = document.getElementById('description');
+const API_URL = "https://overcast-api.neznay3e3.workers.dev/club";
 
-  body.classList.remove('storm', 'rainy');
+let clubMembers = [];
+let clubData = {};
 
-  if (hour >= 21 || hour < 6) {
-    body.classList.add('storm');
-    weather.textContent = 'THUNDERSTORM';
-    description.textContent = 'Ночная гроза над Overcast.';
-  } else if (hour >= 17 && hour < 21) {
-    body.classList.add('rainy');
-    weather.textContent = 'RAIN';
-    description.textContent = 'Вечерний дождь. Облака сгущаются.';
-  } else {
-    weather.textContent = 'CLOUDY';
-    description.textContent = 'Облака медленно движутся над клубом.';
-  }
+const number = value =>
+  Number(value || 0).toLocaleString("ru-RU");
+
+function safeText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  }[char]));
 }
 
-function showPage(name, button) {
-  document.querySelectorAll('.menu button').forEach(item => {
-    item.classList.remove('active');
-  });
-
-  button.classList.add('active');
-
-  const notice = document.getElementById('notice');
-
-  if (name === 'Игроки') {
-    notice.textContent = 'Загрузка участников...';
-
-    loadClubStats().then(club => {
-      if (!club) {
-        notice.textContent = 'Не удалось загрузить участников.';
-        return;
-      }
-
-      const members = club.members || [];
-
-     console.log("MEMBERS:", members);
-console.log("COUNT:", members.length);
-      notice.innerHTML =
-  '<h2>Участники OVERCAST</h2><p>Получено участников: ' +
-  members.length + '</p>';
-
-      members.forEach(player => {
-        const item = document.createElement('p');
-        item.textContent =
-          (player.name || player.tag || 'Игрок') +
-          ' — ' + (player.trophies ?? '—') + ' трофеев';
-
-        notice.appendChild(item);
-      });
-    });
-
-    return;
-  }
-
-  notice.textContent =
-    'Раздел «' + name + '» готовится к подключению.';
+function roleName(role) {
+  const roles = {
+    president:"Президент",
+    vicePresident:"Вице-президент",
+    senior:"Ветеран",
+    member:"Участник"
+  };
+  return roles[role] || role || "Участник";
 }
 
-updateWeather();
-setInterval(updateWeather, 60000);
-async function loadClubStats() {
-  try {
-    const response = await fetch(
-      "https://overcast-api.neznay3e3.workers.dev/club"
+function showPage(id,button) {
+  document.querySelectorAll(".page").forEach(page =>
+    page.classList.remove("active")
+  );
+  document.querySelectorAll(".tab").forEach(tab =>
+    tab.classList.remove("active")
+  );
+
+  document.getElementById(id).classList.add("active");
+  button.classList.add("active");
+}
+
+/* PLAYER AVATARS */
+
+function avatarURL(member) {
+  const iconId = Number(member.icon?.id);
+  if (!iconId) return "";
+  return `https://cdn.brawltools.net/player-icons/${iconId}.png`;
+}
+
+function playerAvatar(member,className="member-avatar") {
+  const url = avatarURL(member);
+  const fallback = "https://cdn.brawltools.net/player-icons/28000000.png";
+
+  return `
+    <img class="${className}"
+      src="${url || fallback}"
+      alt="Аватар игрока"
+      onerror="this.onerror=null;this.src='${fallback}'">
+  `;
+}
+
+/* PLAYERS LIST */
+
+function renderMembers() {
+  const search = (document.getElementById("search")?.value || "")
+    .trim().toLowerCase();
+
+  const filtered = clubMembers
+    .map((member,originalIndex)=>({member,originalIndex}))
+    .sort((a,b)=>
+      Number(b.member.trophies||0)-Number(a.member.trophies||0)
+    )
+    .filter(({member})=>
+      String(member.name||"").toLowerCase().includes(search) ||
+      String(member.tag||"").toLowerCase().includes(search)
     );
 
-    if (!response.ok) {
-      throw new Error("Ошибка загрузки клуба");
-    }
+  document.getElementById("memberList").innerHTML =
+    filtered.map(({member,originalIndex},index)=>`
+      <div class="member" onclick="openPlayerProfile(${originalIndex})">
+        <div class="member-rank">${index+1}</div>
+        ${playerAvatar(member)}
+        <div class="member-info">
+          <div class="member-name">${safeText(member.name||"Без имени")}</div>
+          <div class="member-role">${safeText(roleName(member.role))}</div>
+        </div>
+        <div class="member-trophies">🏆 ${number(member.trophies)}</div>
+      </div>
+    `).join("") || '<div class="notice">Игроки не найдены.</div>';
+}
 
-    return await response.json();
+/* TOP 5 */
 
-  } catch (error) {
-    console.error("Ошибка:", error);
-    return null;
+function renderTopPlayers() {
+  const top = clubMembers
+    .map((member,originalIndex)=>({member,originalIndex}))
+    .sort((a,b)=>
+      Number(b.member.trophies||0)-Number(a.member.trophies||0)
+    )
+    .slice(0,5);
+
+  document.getElementById("topPlayers").innerHTML =
+    top.map(({member,originalIndex},index)=>`
+      <div class="member" onclick="openPlayerProfile(${originalIndex})">
+        <div class="member-rank">${index+1}</div>
+        ${playerAvatar(member)}
+        <div class="member-info">
+          <div class="member-name">${safeText(member.name||"Без имени")}</div>
+          <div class="member-role">${safeText(roleName(member.role))}</div>
+        </div>
+        <div class="member-trophies">🏆 ${number(member.trophies)}</div>
+      </div>
+    `).join("") || '<div class="notice">Нет данных об игроках.</div>';
+}
+
+/* OPEN PLAYER PROFILE */
+
+function openPlayerProfile(index) {
+  const player = clubMembers[index];
+  if (!player) return;
+
+  const avatar = document.getElementById("profileAvatar");
+  const fallback = "https://cdn.brawltools.net/player-icons/28000000.png";
+
+  avatar.onerror = function() {
+    this.onerror = null;
+    this.src = fallback;
+  };
+
+  avatar.src = avatarURL(player) || fallback;
+
+  document.getElementById("profileName").textContent =
+    player.name || "Без имени";
+
+  document.getElementById("profileTag").textContent =
+    player.tag
+      ? "#" + String(player.tag).replace(/^#/,"")
+      : "Тег не указан";
+
+  document.getElementById("profileTrophies").textContent =
+    number(player.trophies);
+
+  document.getElementById("profileRole").textContent =
+    roleName(player.role);
+
+  document.getElementById("profilePigWins").textContent =
+    number(player.megaPig?.wins);
+
+  document.getElementById("profilePigTickets").textContent =
+    number(player.megaPig?.ticketsLeft);
+
+  document.getElementById("profileOverlay").classList.add("open");
+}
+
+function closePlayerProfile() {
+  document.getElementById("profileOverlay").classList.remove("open");
+}
+
+/* CLOSE PROFILE WITH ESCAPE */
+
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape") closePlayerProfile();
+});
+
+/* LOAD CLUB DATA */
+
+async function loadClub() {
+  const list = document.getElementById("memberList");
+  list.innerHTML = '<div class="notice">Получаем данные клуба...</div>';
+
+  try {
+    const response = await fetch(API_URL,{cache:"no-store"});
+    if(!response.ok) throw new Error("Ошибка сервера: "+response.status);
+
+    const data = await response.json();
+
+    clubData = data || {};
+
+    clubMembers = Array.isArray(data.members)
+      ? data.members
+      : Array.isArray(data.data?.members)
+        ? data.data.members
+        : [];
+
+    const memberCount = Number(data.memberCount ?? clubMembers.length);
+
+    const trophies = Number(data.trophies ??
+      clubMembers.reduce(
+        (sum,member)=>sum+Number(member.trophies||0),0
+      )
+    );
+
+    const wins = Number(data.totalWins ?? data.totalPlayed ?? 0);
+
+    const pigWins = clubMembers.reduce(
+      (sum,member)=>sum+Number(member.megaPig?.wins||0),0
+    );
+
+    const pigTickets = clubMembers.reduce(
+      (sum,member)=>sum+Number(member.megaPig?.ticketsLeft||0),0
+    );
+
+    document.getElementById("memberCount").textContent =
+      number(memberCount);
+
+    document.getElementById("totalTrophies").textContent =
+      number(trophies);
+
+    document.getElementById("totalWins").textContent =
+      number(wins);
+
+    document.getElementById("megaPig").textContent =
+      number(pigWins);
+
+    const capacity = Math.min(100,Math.round(memberCount/30*100));
+
+    document.getElementById("capacityText").textContent =
+      memberCount+" / 30";
+
+    document.getElementById("capacityPercent").textContent =
+      capacity+"%";
+
+    document.getElementById("capacityBar").style.width =
+      capacity+"%";
+
+    document.getElementById("presidents").textContent =
+      number(clubMembers.filter(m=>m.role==="president").length);
+
+    document.getElementById("seniors").textContent =
+      number(clubMembers.filter(m=>m.role==="senior").length);
+
+    document.getElementById("online").textContent =
+      number(data.online??0);
+
+    document.getElementById("pigTickets").textContent =
+      number(pigTickets);
+
+    document.getElementById("clubDescription").textContent =
+      data.description || "У клуба пока нет описания.";
+
+    renderMembers();
+    renderTopPlayers();
+
+  } catch(error) {
+    list.innerHTML =
+      '<div class="notice error">Не удалось загрузить данные клуба.<br>'+
+      safeText(error.message)+
+      '<br><br>Проверь подключение API и обнови страницу.</div>';
+
+    document.getElementById("topPlayers").innerHTML =
+      '<div class="notice error">Нет соединения с API клуба.</div>';
   }
 }
 
-loadClubStats();
+/* RAIN AND SNOW */
+
+const canvas = document.getElementById("weather");
+const ctx = canvas.getContext("2d");
+
+let width,height,particles=[];
+
+function resizeWeather() {
+  width=canvas.width=window.innerWidth*devicePixelRatio;
+  height=canvas.height=window.innerHeight*devicePixelRatio;
+
+  canvas.style.width=window.innerWidth+"px";
+  canvas.style.height=window.innerHeight+"px";
+
+  particles=Array.from({
+    length:Math.min(190,Math.floor(window.innerWidth/4))
+  },()=>createParticle(true));
+}
+
+function createParticle(randomY=false) {
+  const snow=Math.random()>.88;
+
+  return {
+    x:Math.random()*width,
+    y:randomY?Math.random()*height:-30,
+    length:snow?2:12+Math.random()*20,
+    speed:snow?1+Math.random()*1.5:10+Math.random()*12,
+    drift:snow?(Math.random()-.5)*2:-1.5,
+    size:snow?1+Math.random()*2:1,
+    snow
+  };
+}
+
+function drawWeather() {
+  ctx.clearRect(0,0,width,height);
+
+  particles.forEach((p,index)=>{
+    p.x+=p.drift*devicePixelRatio;
+    p.y+=p.speed*devicePixelRatio;
+
+    if(p.y>height+30||p.x<-30||p.x>width+30) {
+      particles[index]=createParticle();
+      return;
+    }
+
+    if(p.snow) {
+      ctx.beginPath();
+      ctx.fillStyle="rgba(190,225,255,.65)";
+      ctx.arc(p.x,p.y,p.size*devicePixelRatio,0,Math.PI*2);
+      ctx.fill();
+    } else {
+      ctx.beginPath();
+      ctx.strokeStyle="rgba(100,175,255,.34)";
+      ctx.lineWidth=devicePixelRatio;
+      ctx.moveTo(p.x,p.y);
+      ctx.lineTo(
+        p.x+p.drift*2,
+        p.y+p.length*devicePixelRatio
+      );
+      ctx.stroke();
+    }
+  });
+
+  requestAnimationFrame(drawWeather);
+}
+
+window.addEventListener("resize",resizeWeather);
+resizeWeather();
+drawWeather();
+
+/* LIGHTNING */
+
+function randomLightning() {
+  const flash=document.getElementById("lightning");
+
+  flash.classList.remove("flash");
+  void flash.offsetWidth;
+  flash.classList.add("flash");
+
+  setTimeout(randomLightning,5000+Math.random()*10000);
+}
+
+setTimeout(randomLightning,3000);
+
+/* TELEGRAM */
+
+if(window.Telegram?.WebApp) {
+  Telegram.WebApp.ready();
+  Telegram.WebApp.expand();
+}
+
+/* START */
+
+loadClub();
+
+/* REFRESH DATA EVERY 60 SECONDS */
+
+setInterval(loadClub,60000);
 </script>
 </body>
 </html>
