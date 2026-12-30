@@ -395,8 +395,6 @@ body {
   letter-spacing:2px;
 }
 
-/* PLAYER PROFILE */
-
 .profile-overlay {
   display:none;
   position:fixed;
@@ -504,145 +502,159 @@ body {
 <div class="lightning" id="lightning"></div>
 
 <div class="app">
-  <header class="topbar">
-    <div class="logo">OVER<span>CAST</span></div>
-    <div class="status"><i></i> CLUB ONLINE</div>
-  </header>
+<header class="topbar">
+  <div class="logo">OVER<span>CAST</span></div>
+  <div class="status"><i></i> CLUB ONLINE</div>
+</header>
 
-  <main>
-    <!-- HOME -->
-    <section class="page active" id="home">
-      <div class="hero">
-        <div class="eyebrow">BRAWL STARS • OFFICIAL CLUB</div>
-        <h1>OVER<span>CAST</span></h1>
-        <div class="tag">#UYVYURCV</div>
-        <div class="hero-bottom">
-          <div class="club-type">UNITED BY THE STORM</div>
-          <div class="weather-label">⚡ STORM MODE<br>ACTIVE</div>
-        </div>
-      </div>
+<main>
 
-      <div class="section-title">
-        <h2>CLUB STATISTICS</h2>
-        <span>LIVE DATA</span>
-      </div>
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="eyebrow">BRAWL STARS • OFFICIAL CLUB</div>
+    <h1>OVER<span>CAST</span></h1>
+    <div class="tag">#UYVYURCV</div>
+    <div class="hero-bottom">
+      <div class="club-type">UNITED BY THE STORM</div>
+      <div class="weather-label">⚡ STORM MODE<br>ACTIVE</div>
+    </div>
+  </div>
 
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-icon">♟</div>
-          <div class="stat-number" id="memberCount">—</div>
-          <div class="stat-label">Участники</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon">🏆</div>
-          <div class="stat-number" id="totalTrophies">—</div>
-          <div class="stat-label">Всего трофеев</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon">⚔</div>
-          <div class="stat-number" id="totalWins">—</div>
-          <div class="stat-label">Победы</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon">🐷</div>
-          <div class="stat-number" id="megaPig">—</div>
-          <div class="stat-label">Победы в Мегасвинке</div>
-        </div>
-      </div>
+  <div class="section-title">
+    <h2>CLUB STATISTICS</h2>
+    <span>LIVE DATA</span>
+  </div>
 
-      <div class="section-title">
-        <h2>CLUB CAPACITY</h2>
-        <span id="capacityText">— / 30</span>
-      </div>
-      <div class="panel">
-        <div class="progress-head">
-          <span>Заполненность клуба</span>
-          <strong id="capacityPercent">—</strong>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="capacityBar"></div>
-        </div>
-      </div>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">♟</div>
+      <div class="stat-number" id="memberCount">—</div>
+      <div class="stat-label">Участники</div>
+    </div>
 
-      <div class="section-title">
-        <h2>TOP PLAYERS</h2>
-        <span>ПО ТРОФЕЯМ</span>
-      </div>
-      <div class="panel" id="topPlayers">
-        <div class="notice">Загрузка игроков...</div>
-      </div>
+    <div class="stat-card">
+      <div class="stat-icon">🏆</div>
+      <div class="stat-number" id="totalTrophies">—</div>
+      <div class="stat-label">Всего трофеев</div>
+    </div>
 
-      <div class="footer">OVERCAST • RISE ABOVE THE STORM</div>
-    </section>
+    <div class="stat-card">
+      <div class="stat-icon">⚔</div>
+      <div class="stat-number" id="totalWins">—</div>
+      <div class="stat-label">Обычные победы</div>
+    </div>
 
-    <!-- PLAYERS -->
-    <section class="page" id="players">
-      <div class="section-title">
-        <h2>CLUB PLAYERS</h2>
-        <button class="refresh" onclick="loadClub()">↻ ОБНОВИТЬ</button>
-      </div>
-      <input class="search" id="search"
-        placeholder="Поиск игрока..."
-        oninput="renderMembers()">
-      <div class="panel" id="memberList">
-        <div class="notice">Загрузка участников...</div>
-      </div>
-    </section>
+    <div class="stat-card">
+      <div class="stat-icon">🐷</div>
+      <div class="stat-number" id="megaPig">—</div>
+      <div class="stat-label">Победы в Мегасвинке</div>
+    </div>
+  </div>
 
-    <!-- STATISTICS -->
-    <section class="page" id="stats">
-      <div class="section-title">
-        <h2>CLUB OVERVIEW</h2>
-        <span>СТАТИСТИКА</span>
-      </div>
+  <div class="section-title">
+    <h2>CLUB CAPACITY</h2>
+    <span id="capacityText">— / 30</span>
+  </div>
 
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-icon">👑</div>
-          <div class="stat-number" id="presidents">—</div>
-          <div class="stat-label">Президенты</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon">🛡</div>
-          <div class="stat-number" id="seniors">—</div>
-          <div class="stat-label">Ветераны</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon">⚡</div>
-          <div class="stat-number" id="online">—</div>
-          <div class="stat-label">Онлайн</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon">🎟</div>
-          <div class="stat-number" id="pigTickets">—</div>
-          <div class="stat-label">Билеты Мегасвинки</div>
-        </div>
-      </div>
+  <div class="panel">
+    <div class="progress-head">
+      <span>Заполненность клуба</span>
+      <strong id="capacityPercent">—</strong>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="capacityBar"></div>
+    </div>
+  </div>
 
-      <div class="section-title">
-        <h2>CLUB DESCRIPTION</h2>
-      </div>
-      <div class="panel">
-        <div id="clubDescription" class="notice">
-          Загрузка описания клуба...
-        </div>
-      </div>
+  <div class="section-title">
+    <h2>TOP PLAYERS</h2>
+    <span>ПО ТРОФЕЯМ</span>
+  </div>
 
-      <div class="footer">DATA PROVIDED BY BRAWLTOOLS</div>
-    </section>
-  </main>
+  <div class="panel" id="topPlayers">
+    <div class="notice">Загрузка игроков...</div>
+  </div>
+
+  <div class="footer">OVERCAST • RISE ABOVE THE STORM</div>
+</section>
+
+<section class="page" id="players">
+  <div class="section-title">
+    <h2>CLUB PLAYERS</h2>
+    <button class="refresh" onclick="loadClub()">↻ ОБНОВИТЬ</button>
+  </div>
+
+  <input
+    class="search"
+    id="search"
+    placeholder="Поиск игрока..."
+    oninput="renderMembers()"
+  >
+
+  <div class="panel" id="memberList">
+    <div class="notice">Загрузка участников...</div>
+  </div>
+</section>
+
+<section class="page" id="stats">
+  <div class="section-title">
+    <h2>CLUB OVERVIEW</h2>
+    <span>СТАТИСТИКА</span>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">👑</div>
+      <div class="stat-number" id="presidents">—</div>
+      <div class="stat-label">Президенты</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">🛡</div>
+      <div class="stat-number" id="seniors">—</div>
+      <div class="stat-label">Ветераны</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">⚡</div>
+      <div class="stat-number" id="online">—</div>
+      <div class="stat-label">Онлайн</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">🎟</div>
+      <div class="stat-number" id="pigTickets">—</div>
+      <div class="stat-label">Билеты Мегасвинки</div>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <h2>CLUB DESCRIPTION</h2>
+  </div>
+
+  <div class="panel">
+    <div id="clubDescription" class="notice">
+      Загрузка описания клуба...
+    </div>
+  </div>
+
+  <div class="footer">DATA PROVIDED BY BRAWLTOOLS</div>
+</section>
+
+</main>
 </div>
 
-<!-- BOTTOM NAVIGATION -->
 <nav class="tabs">
   <button class="tab active" onclick="showPage('home',this)">⌂ ГЛАВНАЯ</button>
   <button class="tab" onclick="showPage('players',this)">♟ ИГРОКИ</button>
   <button class="tab" onclick="showPage('stats',this)">▤ СТАТИСТИКА</button>
 </nav>
 
-<!-- PLAYER PROFILE WINDOW -->
-<div class="profile-overlay" id="profileOverlay"
-  onclick="if(event.target===this) closePlayerProfile()">
+<div
+  class="profile-overlay"
+  id="profileOverlay"
+  onclick="if(event.target===this) closePlayerProfile()"
+>
   <div class="profile-card">
     <img class="profile-avatar" id="profileAvatar" src="" alt="Аватар игрока">
     <div class="profile-name" id="profileName">Игрок</div>
@@ -653,14 +665,17 @@ body {
         <strong id="profileTrophies">—</strong>
         <span>ТРОФЕИ</span>
       </div>
+
       <div class="profile-stat">
         <strong id="profileRole">—</strong>
         <span>РОЛЬ В КЛУБЕ</span>
       </div>
+
       <div class="profile-stat">
         <strong id="profilePigWins">—</strong>
         <span>ПОБЕДЫ МЕГАСВИНКИ</span>
       </div>
+
       <div class="profile-stat">
         <strong id="profilePigTickets">—</strong>
         <span>БИЛЕТЫ МЕГАСВИНКИ</span>
@@ -678,6 +693,7 @@ const API_URL = "https://overcast-api.neznay3e3.workers.dev/club";
 
 let clubMembers = [];
 let clubData = {};
+let loading = false;
 
 const number = value =>
   Number(value || 0).toLocaleString("ru-RU");
@@ -699,6 +715,7 @@ function roleName(role) {
     senior:"Ветеран",
     member:"Участник"
   };
+
   return roles[role] || role || "Участник";
 }
 
@@ -706,6 +723,7 @@ function showPage(id,button) {
   document.querySelectorAll(".page").forEach(page =>
     page.classList.remove("active")
   );
+
   document.querySelectorAll(".tab").forEach(tab =>
     tab.classList.remove("active")
   );
@@ -714,11 +732,11 @@ function showPage(id,button) {
   button.classList.add("active");
 }
 
-/* PLAYER AVATARS */
-
 function avatarURL(member) {
   const iconId = Number(member.icon?.id);
+
   if (!iconId) return "";
+
   return `https://cdn.brawltools.net/player-icons/${iconId}.png`;
 }
 
@@ -727,18 +745,19 @@ function playerAvatar(member,className="member-avatar") {
   const fallback = "https://cdn.brawltools.net/player-icons/28000000.png";
 
   return `
-    <img class="${className}"
+    <img
+      class="${className}"
       src="${url || fallback}"
       alt="Аватар игрока"
-      onerror="this.onerror=null;this.src='${fallback}'">
+      onerror="this.onerror=null;this.src='${fallback}'"
+    >
   `;
 }
 
-/* PLAYERS LIST */
-
 function renderMembers() {
-  const search = (document.getElementById("search")?.value || "")
-    .trim().toLowerCase();
+  const search = (
+    document.getElementById("search")?.value || ""
+  ).trim().toLowerCase();
 
   const filtered = clubMembers
     .map((member,originalIndex)=>({member,originalIndex}))
@@ -764,8 +783,6 @@ function renderMembers() {
     `).join("") || '<div class="notice">Игроки не найдены.</div>';
 }
 
-/* TOP 5 */
-
 function renderTopPlayers() {
   const top = clubMembers
     .map((member,originalIndex)=>({member,originalIndex}))
@@ -787,8 +804,6 @@ function renderTopPlayers() {
       </div>
     `).join("") || '<div class="notice">Нет данных об игроках.</div>';
 }
-
-/* OPEN PLAYER PROFILE */
 
 function openPlayerProfile(index) {
   const player = clubMembers[index];
@@ -831,48 +846,46 @@ function closePlayerProfile() {
   document.getElementById("profileOverlay").classList.remove("open");
 }
 
-/* CLOSE PROFILE WITH ESCAPE */
-
 document.addEventListener("keydown",event=>{
   if(event.key==="Escape") closePlayerProfile();
 });
 
-/* LOAD CLUB DATA */
-
 async function loadClub() {
+  if (loading) return;
+  loading = true;
+
   const list = document.getElementById("memberList");
-  list.innerHTML = '<div class="notice">Получаем данные клуба...</div>';
 
   try {
     const response = await fetch(API_URL,{cache:"no-store"});
-    if(!response.ok) throw new Error("Ошибка сервера: "+response.status);
 
-    const data = await response.json();
+    if(!response.ok) {
+      throw new Error("Ошибка сервера: "+response.status);
+    }
 
-    clubData = data || {};
+    const result = await response.json();
 
-    clubMembers = Array.isArray(data.members)
-      ? data.members
-      : Array.isArray(data.data?.members)
-        ? data.data.members
-        : [];
+    // Правильный путь к данным API
+    const data = result.data || result;
+
+    clubData = data;
+    clubMembers = Array.isArray(data.members) ? data.members : [];
 
     const memberCount = Number(data.memberCount ?? clubMembers.length);
+    const trophies = Number(data.trophies ?? 0);
 
-    const trophies = Number(data.trophies ??
-      clubMembers.reduce(
-        (sum,member)=>sum+Number(member.trophies||0),0
-      )
-    );
+    // Обычные победы: не используем totalPlayed и megaPig.totalWins
+    const wins = data.totalWins == null ? null : Number(data.totalWins);
 
-    const wins = Number(data.totalWins ?? data.totalPlayed ?? 0);
+    // Онлайн клуба
+    const online = Number(data.online ?? 0);
 
-    const pigWins = clubMembers.reduce(
-      (sum,member)=>sum+Number(member.megaPig?.wins||0),0
-    );
+    // Победы Мегасвиньи
+    const pigWins = Number(data.megaPig?.totalWins ?? 0);
 
     const pigTickets = clubMembers.reduce(
-      (sum,member)=>sum+Number(member.megaPig?.ticketsLeft||0),0
+      (sum,member)=>sum+Number(member.megaPig?.ticketsLeft||0),
+      0
     );
 
     document.getElementById("memberCount").textContent =
@@ -882,10 +895,13 @@ async function loadClub() {
       number(trophies);
 
     document.getElementById("totalWins").textContent =
-      number(wins);
+      wins === null ? "—" : number(wins);
 
     document.getElementById("megaPig").textContent =
       number(pigWins);
+
+    document.getElementById("online").textContent =
+      number(online);
 
     const capacity = Math.min(100,Math.round(memberCount/30*100));
 
@@ -904,9 +920,6 @@ async function loadClub() {
     document.getElementById("seniors").textContent =
       number(clubMembers.filter(m=>m.role==="senior").length);
 
-    document.getElementById("online").textContent =
-      number(data.online??0);
-
     document.getElementById("pigTickets").textContent =
       number(pigTickets);
 
@@ -917,13 +930,20 @@ async function loadClub() {
     renderTopPlayers();
 
   } catch(error) {
-    list.innerHTML =
-      '<div class="notice error">Не удалось загрузить данные клуба.<br>'+
-      safeText(error.message)+
-      '<br><br>Проверь подключение API и обнови страницу.</div>';
+    list.innerHTML = `
+      <div class="notice error">
+        Не удалось загрузить данные клуба.<br>
+        ${safeText(error.message)}
+        <br><br>
+        Проверь подключение API и обнови страницу.
+      </div>
+    `;
 
     document.getElementById("topPlayers").innerHTML =
       '<div class="notice error">Нет соединения с API клуба.</div>';
+
+  } finally {
+    loading = false;
   }
 }
 
@@ -941,9 +961,10 @@ function resizeWeather() {
   canvas.style.width=window.innerWidth+"px";
   canvas.style.height=window.innerHeight+"px";
 
-  particles=Array.from({
-    length:Math.min(190,Math.floor(window.innerWidth/4))
-  },()=>createParticle(true));
+  particles=Array.from(
+    {length:Math.min(190,Math.floor(window.innerWidth/4))},
+    ()=>createParticle(true)
+  );
 }
 
 function createParticle(randomY=false) {
@@ -975,7 +996,9 @@ function drawWeather() {
     if(p.snow) {
       ctx.beginPath();
       ctx.fillStyle="rgba(190,225,255,.65)";
-      ctx.arc(p.x,p.y,p.size*devicePixelRatio,0,Math.PI*2);
+      ctx.arc(
+        p.x,p.y,p.size*devicePixelRatio,0,Math.PI*2
+      );
       ctx.fill();
     } else {
       ctx.beginPath();
@@ -1018,12 +1041,9 @@ if(window.Telegram?.WebApp) {
   Telegram.WebApp.expand();
 }
 
-/* START */
+/* START AND AUTO REFRESH */
 
 loadClub();
-
-/* REFRESH DATA EVERY 60 SECONDS */
-
 setInterval(loadClub,60000);
 </script>
 </body>
