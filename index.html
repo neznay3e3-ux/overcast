@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111419">
+<title>OVERCAST</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #111419;
+  color: #e5e9ef;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+.sky {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(180deg,#171d26,#111419 75%);
+}
+
+.cloud {
+  position: absolute;
+  width: 260px;
+  height: 75px;
+  border-radius: 100px;
+  background: #343e4a;
+  filter: blur(25px);
+  opacity: .48;
+  animation: drift 35s linear infinite;
+}
+
+.cloud:nth-child(1) { top: 12%; left: -280px; }
+.cloud:nth-child(2) { top: 38%; left: -300px; animation-delay: -12s; opacity: .3; }
+.cloud:nth-child(3) { top: 65%; left: -300px; animation-delay: -23s; }
+
+@keyframes drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(100vw + 600px)); }
+}
+
+.lightning {
+  position: fixed;
+  inset: 0;
+  background: #dce8ff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.storm .lightning {
+  animation: flash 9s infinite;
+}
+
+@keyframes flash {
+  0%, 96%, 100% { opacity: 0; }
+  97% { opacity: .13; }
+  98% { opacity: 0; }
+  99% { opacity: .08; }
+}
+
+.rain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  background-image: repeating-linear-gradient(
+    105deg,
+    transparent 0 25px,
+    #91a6bd33 26px 27px,
+    transparent 28px 48px
+  );
+  background-size: 100% 100%;
+}
+
+.rainy .rain {
+  opacity: .45;
+  animation: rainfall .45s linear infinite;
+}
+
+@keyframes rainfall {
+  from { background-position: 0 0; }
+  to { background-position: -20px 100px; }
+}
+
+.app {
+  position: relative;
+  z-index: 2;
+  max-width: 500px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 25px 20px 100px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 65px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 5px;
+}
+
+.status {
+  color: #8998a9;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.hero {
+  margin-bottom: 35px;
+}
+
+.hero small {
+  color: #8190a3;
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
+.hero h1 {
+  font-size: 46px;
+  letter-spacing: 7px;
+  margin: 13px 0;
+}
+
+.hero p {
+  color: #8c99a9;
+  font-size: 13px;
+}
+
+.card {
+  background: #202630bb;
+  border: 1px solid #ffffff12;
+  border-radius: 19px;
+  padding: 22px;
+  margin-bottom: 15px;
+  backdrop-filter: blur(12px);
+}
+
+.card-title {
+  color: #8e9cad;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 13px;
+}
+
+.tag {
+  color: #a8c0da;
+  font-size: 14px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stat {
+  background: #252e39;
+  padding: 18px;
+  border-radius: 14px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.stat span {
+  color: #8795a6;
+  font-size: 11px;
+}
+
+.menu {
+  position: fixed;
+  z-index: 5;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(500px, 100%);
+  display: flex;
+  justify-content: space-around;
+  padding: 17px 5px calc(17px + env(safe-area-inset-bottom));
+  background: #171d25ee;
+  border-top: 1px solid #ffffff12;
+  backdrop-filter: blur(15px);
+}
+
+.menu button {
+  background: none;
+  border: none;
+  color: #7e8b9b;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.menu button.active {
+  color: #dce8f5;
+}
+
+.menu button span {
+  display: block;
+  font-size: 19px;
+  margin-bottom: 5px;
+}
+
+#notice {
+  color: #9cabbc;
+  font-size: 13px;
+  margin-top: 15px;
+  line-height: 1.6;
+}
+
+</style>
+</head>
+
+<body>
+<div class="sky">
+  <div class="cloud"></div>
+  <div class="cloud"></div>
+  <div class="cloud"></div>
+</div>
+
+<div class="lightning"></div>
+<div class="rain"></div>
+
+<main class="app">
+  <header>
+    <div class="logo">OVERCAST</div>
+    <div class="status" id="weather">CLOUDY</div>
+  </header>
+
+  <section class="hero">
+    <small>BRAWL STARS CLUB</small>
+    <h1>OVERCAST</h1>
+    <p>Under the same sky.</p>
+  </section>
+
+  <section class="card">
+    <div class="card-title">CLUB IDENTIFICATION</div>
+    <div class="tag">#UYVYURCV</div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">CLUB OVERVIEW</div>
+    <div class="stats">
+      <div class="stat">
+        <strong id="members">--</strong>
+        <span>Участников</span>
+      </div>
+      <div class="stat">
+        <strong id="trophies">--</strong>
+        <span>Трофеев</span>
+      </div>
+    </div>
+    <p id="notice">Ожидание подключения игровой статистики...</p>
+  </section>
+
+  <section class="card">
+    <div class="card-title">ATMOSPHERE</div>
+    <p id="description">Облака медленно движутся над клубом.</p>
+  </section>
+</main>
+
+<nav class="menu">
+  <button class="active" onclick="showPage('Главная',this)">
+    <span>⌂</span>Главная
+  </button>
+  <button onclick="showPage('Игроки',this)">
+    <span>♙</span>Игроки
+  </button>
+  <button onclick="showPage('Статистика',this)">
+    <span>▥</span>Статистика
+  </button>
+  <button onclick="showPage('Профиль',this)">
+    <span>◉</span>Профиль
+  </button>
+</nav>
+
+<script>
+function updateWeather() {
+  const hour = new Date().getHours();
+  const body = document.body;
+  const weather = document.getElementById('weather');
+  const description = document.getElementById('description');
+
+  body.classList.remove('storm', 'rainy');
+
+  if (hour >= 21 || hour < 6) {
+    body.classList.add('storm');
+    weather.textContent = 'THUNDERSTORM';
+    description.textContent = 'Ночная гроза над Overcast.';
+  } else if (hour >= 17 && hour < 21) {
+    body.classList.add('rainy');
+    weather.textContent = 'RAIN';
+    description.textContent = 'Вечерний дождь. Облака сгущаются.';
+  } else {
+    weather.textContent = 'CLOUDY';
+    description.textContent = 'Облака медленно движутся над клубом.';
+  }
+}
+
+function showPage(name, button) {
+  document.querySelectorAll('.menu button').forEach(item => {
+    item.classList.remove('active');
+  });
+  button.classList.add('active');
+
+  document.getElementById('notice').textContent =
+    'Раздел «' + name + '» готовится к подключению.';
+}
+
+updateWeather();
+setInterval(updateWeather, 60000);
+</script>
+</body>
+</html>
